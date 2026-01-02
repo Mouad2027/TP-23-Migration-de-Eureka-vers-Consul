@@ -1,0 +1,238 @@
+# Fichier .gitignore pour projet Java/Maven avec Spring Boot
+# @author Goaichi Mouad
+# @github https://github.com/Mouad2027
+
+#######################
+# Maven
+#######################
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+#######################
+# Java
+#######################
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+#######################
+# Spring Boot
+#######################
+spring-boot-*.log
+/build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+#######################
+# IntelliJ IDEA
+#######################
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+#######################
+# Eclipse
+#######################
+.classpath
+.project
+.settings/
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+.recommenders
+.externalToolBuilders/
+*.launch
+.factorypath
+.buildpath
+.target
+.tern-project
+.texlipse
+.springBeans
+.recommenders/
+.apt_generated/
+.apt_generated_test/
+
+#######################
+# NetBeans
+#######################
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+nbactions.xml
+
+#######################
+# VS Code
+#######################
+.vscode/
+.code-workspace
+*.code-workspace
+
+#######################
+# Mac OS
+#######################
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+#######################
+# Windows
+#######################
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+#######################
+# Linux
+#######################
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+#######################
+# Logs
+#######################
+*.log
+logs/
+log/
+/logs/
+*.log.*
+*.log.gz
+
+#######################
+# Database
+#######################
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+#######################
+# Docker
+#######################
+.docker/
+docker-compose.override.yml
+
+#######################
+# Environment & Config
+#######################
+.env
+.env.local
+.env.*.local
+*.env
+application-local.yml
+application-local.properties
+application-dev.properties
+application-prod.properties
+
+#######################
+# Backup files
+#######################
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+#######################
+# Package Files
+#######################
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+#######################
+# Build tools
+#######################
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+.gradletasknamecache
+
+#######################
+# Test Coverage
+#######################
+/coverage/
+*.lcov
+.nyc_output/
+*.coveragexml
+
+#######################
+# Node (si utilisation de npm pour frontend)
+#######################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+#######################
+# Temporary files
+#######################
+*.cache
+*.pid
+*.seed
+*.tmp
+temp/
+tmp/
+
+#######################
+# Security & Secrets
+#######################
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+credentials/
+
+#######################
+# Custom project specific
+#######################
+# Ajouter ici les fichiers spécifiques à votre projet

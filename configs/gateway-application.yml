@@ -1,0 +1,55 @@
+# Configuration de la passerelle API (API Gateway)
+# 
+# Ce fichier configure le Spring Cloud Gateway qui sert de point d'entrée unique
+# pour tous les microservices. Le Gateway utilise Consul pour découvrir
+# dynamiquement les services disponibles et router les requêtes appropriées.
+# 
+# Fonctionnalités:
+# - Routage dynamique vers les microservices (Service Client, Service Voiture)
+# - Load balancing automatique via Consul
+# - Health checks pour assurer la disponibilité
+# - Exposition des endpoints de monitoring
+#
+# @author Goaichi Mouad
+# @github https://github.com/Mouad2027
+
+spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: Gateway
+        health-check-interval: 10s
+        instance-id: ${spring.application.name}:${server.port}
+        prefer-ip-address: true
+    gateway:
+      routes:
+        - id: service-client
+          uri: lb://SERVICE-CLIENT
+          predicates:
+            - Path=/clients/**
+          filters:
+            - StripPrefix=1
+
+        - id: service-voiture
+          uri: lb://SERVICE-VOITURE
+          predicates:
+            - Path=/voitures/**
+          filters:
+            - StripPrefix=1
+
+  application:
+    name: Gateway
+
+server:
+  port: 8888
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always

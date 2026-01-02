@@ -1,0 +1,50 @@
+# Configuration du microservice de gestion des clients
+# 
+# Ce fichier définit la configuration complète du service client incluant:
+# - Connexion à Consul pour l'enregistrement et la découverte de services
+# - Configuration de la base de données MySQL
+# - Paramètres JPA/Hibernate pour la persistance
+# - Endpoints de monitoring et health checks
+# 
+# Le service s'enregistre automatiquement auprès de Consul au démarrage
+# et peut être découvert par d'autres services (notamment le Gateway)
+#
+# @author Goaichi Mouad
+# @github https://github.com/Mouad2027
+
+spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: SERVICE-CLIENT
+        health-check-interval: 10s
+        instance-id: ${spring.application.name}:${server.port}
+        prefer-ip-address: true
+  application:
+    name: SERVICE-CLIENT
+  datasource:
+    url: jdbc:mysql://localhost:3309/Micro_ClientDB?createDatabaseIfNotExist=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8088
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
